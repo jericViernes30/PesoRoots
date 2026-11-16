@@ -11,15 +11,12 @@
 @endphp
 
 <aside class="fixed inset-y-5 left-5 z-30 hidden w-[19rem] flex-col overflow-hidden rounded-[2rem] border border-white/80 bg-white/65 p-4 shadow-[0_24px_80px_-24px_rgba(16,89,59,0.25)] backdrop-blur-2xl transition-colors dark:border-white/10 dark:bg-slate-950/65 dark:shadow-black/40 xl:flex">
-    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-2xl px-3 py-4 focus:outline-none focus:ring-4 focus:ring-emerald-100 dark:focus:ring-emerald-900" aria-label="FamilyFlow dashboard">
-        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-500 text-white shadow-lg shadow-emerald-200 dark:shadow-emerald-950">
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 11.5 12 4l9 7.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M5.5 10v9h13v-9M9 19v-5h6v5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+    <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-2xl px-3 py-4 focus:outline-none focus:ring-4 focus:ring-emerald-100 dark:focus:ring-emerald-900" aria-label="RootWise dashboard">
+        <span class="h-11 w-11 shrink-0 overflow-hidden">
+            <img src="{{ asset('images/rootwise-logo.png') }}" alt="" class="h-full w-full scale-150 object-cover">
         </span>
         <span>
-            <span class="block font-bold tracking-tight text-slate-900 dark:text-white">FamilyFlow</span>
+            <span class="block font-bold tracking-tight text-slate-900 dark:text-white">RootWise</span>
             <span class="block text-xs text-emerald-700 dark:text-emerald-400">Household manager</span>
         </span>
     </a>
@@ -64,13 +61,11 @@
 
 <header class="sticky top-3 z-30 mx-3 mt-3 flex items-center justify-between rounded-2xl border border-white/80 bg-white/75 px-4 py-3 shadow-lg shadow-emerald-900/5 backdrop-blur-xl transition-colors dark:border-white/10 dark:bg-slate-950/75 xl:hidden">
     <a href="{{ route('dashboard') }}" class="flex items-center gap-3">
-        <span class="grid h-10 w-10 place-items-center rounded-xl bg-emerald-500 text-white">
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
+        <span class="h-10 w-10 shrink-0 overflow-hidden">
+            <img src="{{ asset('images/rootwise-logo.png') }}" alt="" class="h-full w-full scale-150 object-cover">
         </span>
         <span>
-            <span class="block text-sm font-bold text-slate-900 dark:text-white">FamilyFlow</span>
+            <span class="block text-sm font-bold text-slate-900 dark:text-white">RootWise</span>
             <span class="block text-xs text-emerald-700 dark:text-emerald-400">Household manager</span>
         </span>
     </a>

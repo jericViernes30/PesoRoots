@@ -2,6 +2,16 @@
 
 @section('title', 'Dashboard')
 
+@php
+    // Temporary demo data for screenshots — replace with live aggregates later.
+    $monthlyIncome = 89_000;
+    $monthlyExpenses = 65_378;
+    $totalSavings = 23_622;
+    $outstandingDebt = 0;
+    $chartMax = max($monthlyIncome, $monthlyExpenses, $totalSavings, 1);
+    $formatPeso = fn (int|float $amount): string => '₱'.number_format($amount);
+@endphp
+
 @section('content')
     <x-page-header
         eyebrow="Dashboard"
@@ -18,10 +28,10 @@
 
     <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Financial summary">
         @foreach ([
-            ['label' => 'Monthly income', 'value' => '₱0.00', 'detail' => 'No income added yet', 'iconClass' => 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400'],
-            ['label' => 'Monthly expenses', 'value' => '₱0.00', 'detail' => 'No expenses recorded', 'iconClass' => 'bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400'],
-            ['label' => 'Total savings', 'value' => '₱0.00', 'detail' => 'Start your first goal', 'iconClass' => 'bg-teal-100 text-teal-600 dark:bg-teal-950 dark:text-teal-400'],
-            ['label' => 'Outstanding debt', 'value' => '₱0.00', 'detail' => 'No active balances', 'iconClass' => 'bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-400'],
+            ['label' => 'Monthly income', 'value' => $formatPeso($monthlyIncome), 'detail' => 'Household earnings this month', 'iconClass' => 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400'],
+            ['label' => 'Monthly expenses', 'value' => $formatPeso($monthlyExpenses), 'detail' => 'Tracked spending this month', 'iconClass' => 'bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400'],
+            ['label' => 'Total savings', 'value' => $formatPeso($totalSavings), 'detail' => 'Net retained this month', 'iconClass' => 'bg-teal-100 text-teal-600 dark:bg-teal-950 dark:text-teal-400'],
+            ['label' => 'Outstanding debt', 'value' => $formatPeso($outstandingDebt), 'detail' => 'No active balances', 'iconClass' => 'bg-violet-100 text-violet-600 dark:bg-violet-950 dark:text-violet-400'],
         ] as $metric)
             <article class="rounded-[1.75rem] border border-white/90 bg-white/65 p-5 shadow-lg shadow-emerald-900/5 backdrop-blur-xl transition hover:-translate-y-1 dark:border-white/10 dark:bg-slate-950/55 dark:shadow-black/20">
                 <div class="flex items-start justify-between gap-3">
@@ -50,21 +60,41 @@
                 <a href="{{ route('reports.index') }}" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 dark:text-emerald-400">View reports</a>
             </div>
 
-            <div class="grid min-h-72 place-items-center p-8 text-center">
-                <div>
-                    <span class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400">
-                        <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                            <path d="M4 19V9M10 19V5M16 19v-7M22 19V2" stroke-linecap="round"/>
-                            <path d="M2 19h20" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <h3 class="mt-4 font-bold text-slate-800 dark:text-slate-100">Your chart will appear here</h3>
-                    <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">Add income and expenses to start seeing your monthly cash flow.</p>
-                    <div class="mt-5 flex flex-wrap justify-center gap-3">
-                        <a href="{{ route('income.index') }}" class="rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-white">Add income</a>
-                        <a href="{{ route('expenses.index') }}" class="rounded-xl border border-emerald-200 bg-white px-4 py-2 text-sm font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-white/5 dark:text-emerald-300">Add expense</a>
+            <div class="p-6 sm:p-8">
+                <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">Net this month</p>
+                        <p class="mt-1 text-3xl font-bold text-emerald-600 dark:text-emerald-400">{{ $formatPeso($totalSavings) }}</p>
+                    </div>
+                    <div class="flex flex-wrap gap-4 text-xs font-medium text-slate-500 dark:text-slate-400">
+                        <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>Income</span>
+                        <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>Expenses</span>
+                        <span class="inline-flex items-center gap-2"><span class="h-2.5 w-2.5 rounded-full bg-teal-500"></span>Savings</span>
                     </div>
                 </div>
+
+                <figure class="relative mx-auto w-full max-w-xl" role="img" aria-label="Bar chart comparing monthly income, expenses, and savings">
+                    <div class="flex justify-center gap-6 border-b border-emerald-100/80 pb-6 sm:gap-10 dark:border-white/10">
+                        @foreach ([
+                            ['label' => 'Income', 'amount' => $monthlyIncome, 'barClass' => 'bg-gradient-to-t from-emerald-600 to-emerald-400'],
+                            ['label' => 'Expenses', 'amount' => $monthlyExpenses, 'barClass' => 'bg-gradient-to-t from-amber-500 to-amber-300'],
+                            ['label' => 'Savings', 'amount' => $totalSavings, 'barClass' => 'bg-gradient-to-t from-teal-600 to-teal-400'],
+                        ] as $bar)
+                            @php
+                                $heightPercent = max((int) round(($bar['amount'] / $chartMax) * 100), 12);
+                            @endphp
+                            <div class="flex min-w-[4.5rem] flex-1 flex-col items-center gap-3 sm:min-w-[5.5rem]">
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">{{ $formatPeso($bar['amount']) }}</span>
+                                <div class="flex h-44 w-full max-w-[4.5rem] items-end justify-center">
+                                    <div class="w-full rounded-t-xl shadow-sm {{ $bar['barClass'] }}" style="height: {{ $heightPercent }}%;"></div>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">{{ $bar['label'] }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </figure>
+
+                <p class="mt-6 text-center text-xs text-slate-400 dark:text-slate-500">Sample data for demonstration · {{ now()->format('F Y') }}</p>
             </div>
         </section>
 
